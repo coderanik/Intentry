@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ClaimKind {
+  invariant
+  boundary
+  ordering
+  idempotence
+}
+
+enum ClaimStatus {
+  active
+  broken
+  untestable
+  superseded
+  /// relatedFiles untouched for N commits without a fresh verification
+  stale
+  /// Maintainer dismissed — kept for audit, skipped by verification
+  dismissed
+}
+
+enum VerificationResult {
+  passed
+  failed
+  error
+}
+
+model Repository {
+  id                   String   @id @default(cuid())
+  githubInstallationId BigInt
+  owner                String
+  name                 String
+  defaultBranch        String
+  /// When true, the Intentry Check Run concludes as failure if any claim is
+  /// broken, which can block merge when the check is required in branch protection.
+  blockMergeOnBroken   Boolean  @default(false)
+  createdAt            DateTime @default(now()) @db.Timestamptz(3)
+  claims               Claim[]
+
+  @@unique([githubInstallationId, owner, name])
+}
+
+model Claim {
+  id                  String            @id @default(cuid())
+  repositoryId        String
+  commitSha           String            @db.VarChar(40)
+  statement           String            @db.Text
+  kind                ClaimKind
+  falsifiabilityScore Float
+  relatedFiles        String[]          @default([])
+  inputGeneratorSpec  Json
+  assertionSpec       Json
+  status              ClaimStatus       @default(active)
+  authoringModel      String
+  verifierModel       String
+  /// When this claim supersedes an older one, the old row points here.
+  supersededByClaimId String?
+  createdAt           DateTime          @default(now()) @db.Timestamptz(3)
+  lastVerifiedAt      DateTime?         @db.Timestamptz(3)
+  repository          Repository        @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  verificationRuns    VerificationRun[]
+  supersededBy        Claim?            @relation("ClaimSupersession", fields: [supersededByClaimId], references: [id], onDelete: SetNull)
+  supersedes          Claim[]           @relation("ClaimSupersession")
+
+  @@index([repositoryId, status])
+  @@index([supersededByClaimId])
+}
+
+model VerificationRun {
+  id          String             @id @default(cuid())
+  claimId     String
+  commitSha   String             @db.VarChar(40)
+  result      VerificationResult
+  explanation String?            @db.Text
+  durationMs  Int
+  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
+  claim       Claim              @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  @@index([claimId, createdAt])
+}

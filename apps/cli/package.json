@@ -1,0 +1,42 @@
+{
+  "name": "@intentry/cli",
+  "version": "0.1.0",
+  "description": "Intentry CLI — extract and verify behavioral claims locally or for non-GitHub repos",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "intentry": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "intentry",
+    "property-testing",
+    "claims",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@intentry/core": "workspace:*",
+    "@intentry/db": "workspace:*",
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsx": "latest"
+  }
+}

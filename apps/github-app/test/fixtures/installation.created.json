@@ -1,0 +1,30 @@
+{
+  "action": "created",
+  "installation": {
+    "id": 2,
+    "account": {
+      "login": "acme",
+      "id": 10,
+      "type": "Organization"
+    }
+  },
+  "repositories": [
+    {
+      "id": 1,
+      "name": "demo",
+      "full_name": "acme/demo",
+      "private": false
+    },
+    {
+      "id": 2,
+      "name": "payments",
+      "full_name": "acme/payments",
+      "private": true
+    }
+  ],
+  "sender": {
+    "login": "dev",
+    "id": 20,
+    "type": "User"
+  }
+}

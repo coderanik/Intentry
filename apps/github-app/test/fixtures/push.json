@@ -1,0 +1,49 @@
+{
+  "ref": "refs/heads/feature/payments",
+  "before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "after": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "created": false,
+  "deleted": false,
+  "forced": false,
+  "base_ref": null,
+  "compare": "https://github.com/acme/demo/compare/aaaaaaaaaaaa...bbbbbbbbbbbb",
+  "commits": [
+    {
+      "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "message": "clamp payment amounts",
+      "timestamp": "2026-07-20T12:00:00Z",
+      "author": { "name": "Dev", "email": "dev@acme.test" },
+      "added": [],
+      "removed": [],
+      "modified": ["src/payments/capture.ts"]
+    }
+  ],
+  "head_commit": {
+    "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "message": "clamp payment amounts",
+    "timestamp": "2026-07-20T12:00:00Z",
+    "author": { "name": "Dev", "email": "dev@acme.test" },
+    "added": [],
+    "removed": [],
+    "modified": ["src/payments/capture.ts"]
+  },
+  "repository": {
+    "id": 1,
+    "name": "demo",
+    "full_name": "acme/demo",
+    "private": false,
+    "default_branch": "main",
+    "owner": {
+      "login": "acme",
+      "id": 10,
+      "type": "Organization"
+    }
+  },
+  "pusher": { "name": "dev", "email": "dev@acme.test" },
+  "sender": {
+    "login": "dev",
+    "id": 20,
+    "type": "User"
+  },
+  "installation": { "id": 2 }
+}

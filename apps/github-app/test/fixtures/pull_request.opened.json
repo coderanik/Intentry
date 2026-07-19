@@ -1,0 +1,51 @@
+{
+  "action": "opened",
+  "number": 42,
+  "pull_request": {
+    "id": 1001,
+    "number": 42,
+    "state": "open",
+    "title": "Clamp payments",
+    "body": "Keeps balances non-negative.",
+    "html_url": "https://github.com/acme/demo/pull/42",
+    "user": { "login": "dev", "id": 20, "type": "User" },
+    "head": {
+      "ref": "feature/payments",
+      "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "repo": {
+        "id": 1,
+        "name": "demo",
+        "full_name": "acme/demo",
+        "owner": { "login": "acme", "id": 10, "type": "Organization" }
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "repo": {
+        "id": 1,
+        "name": "demo",
+        "full_name": "acme/demo",
+        "owner": { "login": "acme", "id": 10, "type": "Organization" }
+      }
+    }
+  },
+  "repository": {
+    "id": 1,
+    "name": "demo",
+    "full_name": "acme/demo",
+    "private": false,
+    "default_branch": "main",
+    "owner": {
+      "login": "acme",
+      "id": 10,
+      "type": "Organization"
+    }
+  },
+  "sender": {
+    "login": "dev",
+    "id": 20,
+    "type": "User"
+  },
+  "installation": { "id": 2 }
+}

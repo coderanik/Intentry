@@ -1,0 +1,28 @@
+{
+  "name": "@intentry/github-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "pnpm build && PORT=3002 probot run ./dist/index.js",
+    "start": "probot run ./dist/index.js",
+    "lint": "eslint src test",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@intentry/core": "workspace:*",
+    "@intentry/db": "workspace:*",
+    "bullmq": "latest",
+    "ioredis": "latest",
+    "probot": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "nock": "latest",
+    "tsx": "latest",
+    "vitest": "latest"
+  }
+}

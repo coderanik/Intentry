@@ -1,0 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #1c1917;
+  --color-paper: #f7f3eb;
+  --color-wash: #efe8dc;
+  --color-accent: #c2410c;
+  --color-teal-950: #042f2e;
+  --color-teal-900: #134e4a;
+  --color-rose-950: #4c0519;
+  --color-rose-900: #881337;
+  --color-amber-950: #451a03;
+  --color-amber-900: #78350f;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply min-h-screen bg-paper font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 10% -10%,
+        rgb(194 65 12 / 0.08),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 100% 0%,
+        rgb(15 118 110 / 0.07),
+        transparent 50%
+      ),
+      linear-gradient(180deg, var(--color-wash) 0%, var(--color-paper) 28%);
+    background-attachment: fixed;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
